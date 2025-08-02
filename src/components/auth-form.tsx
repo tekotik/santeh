@@ -124,7 +124,10 @@ export function AuthForm() {
                     <FormField control={loginForm.control} name="password" render={({ field }) => (
                         <FormItem><FormLabel>Пароль</FormLabel><FormControl><Input type="password" placeholder="••••••••" {...field} /></FormControl><FormMessage /></FormItem>
                     )}/>
-                    <Button type="submit" className="w-full" disabled={isLoading}>{isLoading && <LoadingSpinner />}Войти</Button>
+                     <div className="grid grid-cols-2 gap-3">
+                        <Button type="submit" className="w-full" disabled={isLoading}>{isLoading && <LoadingSpinner />}Войти как клиент</Button>
+                        <Button type="submit" className="w-full" disabled={isLoading}>{isLoading && <LoadingSpinner />}Войти как мастер</Button>
+                    </div>
                 </form>
             </Form>
         )}
