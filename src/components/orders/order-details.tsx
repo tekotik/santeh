@@ -69,18 +69,18 @@ export default function OrderDetails({ order, client, master }: OrderDetailsProp
   return (
     <Card>
       <CardHeader>
-        <div className="flex justify-between items-start">
-            <div>
-                <CardTitle className="text-3xl font-bold mb-2">{order.title}</CardTitle>
-                <div className="flex items-center gap-2">
+        <div className="flex justify-between items-start gap-4">
+            <div className="flex-1">
+                <CardTitle className="text-2xl font-bold mb-2">{order.title}</CardTitle>
+                <div className="flex items-center gap-2 flex-wrap">
                     <div className={`flex items-center gap-1.5 text-white text-xs font-semibold px-2.5 py-1 rounded-full ${statusInfo.color}`}>
                         {statusInfo.icon}
                         {statusInfo.text}
                     </div>
-                    <Badge variant="secondary">{order.urgency} Срочность</Badge>
+                    <Badge variant="secondary">{order.urgency}</Badge>
                 </div>
             </div>
-            <div className="text-right">
+            <div className="text-right flex-shrink-0">
                 <p className="text-3xl font-bold text-primary">${order.price}</p>
                 <p className="text-sm text-muted-foreground">Бюджет</p>
             </div>
