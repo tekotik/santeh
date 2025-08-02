@@ -9,8 +9,8 @@ export default function DashboardPage() {
   const openOrders = mockOrders.filter(order => order.status === 'open');
 
   return (
-    <div className="flex flex-col w-full">
-      <div className="flex items-center mb-6">
+    <div className="flex flex-col w-full gap-6">
+      <div className="flex items-center">
         <h1 className="text-2xl font-semibold">Доступные заказы</h1>
         <div className="ml-auto flex items-center gap-2">
             <Link href="/orders/new">
@@ -22,7 +22,7 @@ export default function DashboardPage() {
         </div>
       </div>
       <OrderFilters />
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mt-6">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {openOrders.map((order) => (
           <OrderCard key={order.id} order={order} />
         ))}
