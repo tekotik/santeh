@@ -8,14 +8,14 @@ export default function AuthenticationPage() {
         <div className="absolute inset-0 bg-primary/90" />
         <div className="relative z-20 flex items-center text-lg font-medium">
           <HardHat className="mr-2 h-8 w-8" />
-          WorkMan
+          САНТЕХНИК-72
         </div>
         <div className="relative z-20 mt-auto">
           <blockquote className="space-y-2">
             <p className="text-lg">
               &ldquo;Лучшая платформа для связи с квалифицированными специалистами или для поиска вашей следующей работы. Эффективно, надежно и удобно для пользователя.&rdquo;
             </p>
-            <footer className="text-sm">Команда WorkMan</footer>
+            <footer className="text-sm">Команда САНТЕХНИК-72</footer>
           </blockquote>
         </div>
       </div>
@@ -23,7 +23,7 @@ export default function AuthenticationPage() {
         <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
           <div className="flex flex-col space-y-2 text-center">
             <h1 className="text-2xl font-semibold tracking-tight">
-              Добро пожаловать в WorkMan
+              Добро пожаловать в САНТЕХНИК-72
             </h1>
             <p className="text-sm text-muted-foreground">
               Войдите в свою учетную запись или создайте новую, чтобы начать.

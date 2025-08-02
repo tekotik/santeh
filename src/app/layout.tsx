@@ -6,7 +6,7 @@ import { Toaster } from "@/components/ui/toaster"
 const manrope = Manrope({ subsets: ['latin', 'cyrillic'], variable: '--font-sans' })
 
 export const metadata: Metadata = {
-  title: 'WorkMan',
+  title: 'САНТЕХНИК-72',
   description: 'Найдите мастеров или выполните работу.',
 };
 
