@@ -13,6 +13,7 @@ import {
   HardHat,
   Bell,
   LogOut,
+  X,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -21,6 +22,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuClose,
 } from "@/components/ui/dropdown-menu";
 import {
   Sheet,
@@ -121,9 +123,16 @@ export default function AppHeader() {
             </div>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-80">
-          <DropdownMenuLabel>Уведомления</DropdownMenuLabel>
+          <DropdownMenuLabel className="flex justify-between items-center">
+            Уведомления
+            <DropdownMenuClose asChild>
+              <Button variant="ghost" size="icon" className="h-6 w-6 opacity-50 hover:opacity-100">
+                <X className="h-4 w-4" />
+              </Button>
+            </DropdownMenuClose>
+          </DropdownMenuLabel>
           <DropdownMenuSeparator />
-          <DropdownMenuItem className="flex flex-col items-start gap-2 whitespace-normal">
+          <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="flex flex-col items-start gap-2 whitespace-normal focus:bg-transparent">
               <p className="font-medium">Добро пожаловать в САНТЕХНИК-72!</p>
               <p className="text-muted-foreground text-xs">
                   Здравствуйте, спасибо за регистрацию. Очень рады, что Вы присоединились к нам. Начинайте получать заказы!
