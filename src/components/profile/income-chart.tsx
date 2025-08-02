@@ -16,12 +16,12 @@ import {
 } from "@/components/ui/chart"
 
 const chartData = [
-  { month: "Январь", income: 1860 },
-  { month: "Февраль", income: 2050 },
-  { month: "Март", income: 2370 },
-  { month: "Апрель", income: 1990 },
-  { month: "Май", income: 2540 },
-  { month: "Июнь", income: 2800 },
+  { month: "Январь", income: 18600 },
+  { month: "Февраль", income: 20500 },
+  { month: "Март", income: 23700 },
+  { month: "Апрель", income: 19900 },
+  { month: "Май", income: 25400 },
+  { month: "Июнь", income: 28000 },
 ]
 
 const chartConfig = {
@@ -53,9 +53,12 @@ export default function IncomeChart() {
               tickLine={false}
               axisLine={false}
               tickMargin={10}
-              tickFormatter={(value) => `$${value}`}
+              tickFormatter={(value) => `${value/1000}к ₽`}
             />
-            <ChartTooltip content={<ChartTooltipContent />} />
+            <ChartTooltip 
+              cursor={false}
+              content={<ChartTooltipContent formatter={(value) => `${value.toLocaleString()} ₽`} />}
+            />
             <Bar dataKey="income" fill="var(--color-income)" radius={4} />
           </BarChart>
         </ChartContainer>

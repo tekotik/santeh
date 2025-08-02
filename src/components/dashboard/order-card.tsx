@@ -48,7 +48,7 @@ export default function OrderCard({ order }: OrderCardProps) {
         </div>
       </CardContent>
       <CardFooter className="p-4 flex justify-between items-center bg-muted/30">
-        <p className="text-xl font-bold text-primary">${order.price}</p>
+        <p className="text-xl font-bold text-primary">{order.price} ₽</p>
         <Link href={`/orders/${order.id}`}>
           <Button size="sm">
             Подробнее <ArrowRight className="ml-2 h-4 w-4" />

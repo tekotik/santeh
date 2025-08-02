@@ -149,9 +149,9 @@ export default function CreateOrderForm() {
                 name="budget"
                 render={({ field }) => (
                 <FormItem>
-                    <FormLabel>Ваш бюджет ($)</FormLabel>
+                    <FormLabel>Ваш бюджет (₽)</FormLabel>
                     <FormControl>
-                        <Input type="number" placeholder="например, 150" {...field} />
+                        <Input type="number" placeholder="например, 8000" {...field} />
                     </FormControl>
                     <FormMessage />
                 </FormItem>

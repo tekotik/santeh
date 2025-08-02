@@ -111,7 +111,7 @@ export default function OrderDetails({ order, client, master }: OrderDetailsProp
                     <p>{order.category}</p>
                 </InfoItem>
                 <InfoItem icon={<CircleDollarSign />} label="Бюджет">
-                    <p className="text-lg font-bold text-primary">${order.price}</p>
+                    <p className="text-lg font-bold text-primary">{order.price} ₽</p>
                 </InfoItem>
                  <InfoItem icon={<Clock />} label="Опубликовано">
                     <p>{new Date(order.createdAt).toLocaleDateString()}</p>
@@ -146,7 +146,7 @@ export default function OrderDetails({ order, client, master }: OrderDetailsProp
       
       <footer className="sticky bottom-0 bg-background/95 backdrop-blur-sm border-t mt-auto">
         <div className="p-4">
-            {order.status === 'open' && <Button size="lg" className="w-full h-12 text-base">Взять в работу за ${order.price}</Button>}
+            {order.status === 'open' && <Button size="lg" className="w-full h-12 text-base">Взять в работу за {order.price} ₽</Button>}
             {order.status === 'in_progress' && (
                 <div className="w-full grid grid-cols-2 gap-3">
                     <Button size="lg" variant="secondary" className="h-12 text-base">Фотоотчет</Button>
