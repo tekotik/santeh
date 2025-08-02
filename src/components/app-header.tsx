@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -95,10 +96,15 @@ export default function AppHeader() {
           className="w-full rounded-lg bg-background pl-8 md:w-[200px] lg:w-[336px]"
         />
       </div>
-      <Button variant="outline" size="icon">
-        <Bell className="h-5 w-5" />
-        <span className="sr-only">Уведомления</span>
-      </Button>
+      <div className="relative">
+        <Button variant="outline" size="icon">
+          <Bell className="h-5 w-5" />
+          <span className="sr-only">Уведомления</span>
+        </Button>
+        <div className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-green-500 text-xs font-semibold text-white">
+          2
+        </div>
+      </div>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
