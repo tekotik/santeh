@@ -2,7 +2,6 @@ import Image from "next/image";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
   CardFooter,
@@ -22,7 +21,9 @@ import {
   CheckCircle,
   PlayCircle,
   MessageSquare,
+  ShieldCheck,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface OrderDetailsProps {
   order: Order;
@@ -33,38 +34,37 @@ interface OrderDetailsProps {
 const getStatusInfo = (status: Order["status"]) => {
   switch (status) {
     case "open":
-      return { text: "Открыт", color: "bg-blue-100 text-blue-800", icon: <Wrench className="h-4 w-4 mr-1.5" /> };
+      return { text: "Открыт", color: "bg-blue-100 text-blue-800 border-blue-200", icon: <Wrench className="h-4 w-4" /> };
     case "in_progress":
-      return { text: "В работе", color: "bg-yellow-100 text-yellow-800", icon: <PlayCircle className="h-4 w-4 mr-1.5" /> };
+      return { text: "В работе", color: "bg-yellow-100 text-yellow-800 border-yellow-200", icon: <PlayCircle className="h-4 w-4" /> };
     case "completed":
-      return { text: "Завершен", color: "bg-green-100 text-green-800", icon: <CheckCircle className="h-4 w-4 mr-1.5" /> };
+      return { text: "Завершен", color: "bg-green-100 text-green-800 border-green-200", icon: <CheckCircle className="h-4 w-4" /> };
   }
 };
 
-const InfoItem = ({ icon, label, value }: { icon: React.ReactNode; label: string; value: string | number }) => (
-    <div className="flex items-start">
-        <div className="flex items-center text-muted-foreground w-32">
-            {icon}
-            <span className="ml-2.5">{label}</span>
+const InfoItem = ({ icon, label, children }: { icon: React.ReactNode; label: string; children: React.ReactNode }) => (
+    <div className="flex items-start gap-4">
+        <div className="flex-shrink-0 text-muted-foreground w-5 h-5">{icon}</div>
+        <div>
+            <p className="text-sm text-muted-foreground">{label}</p>
+            <div className="font-medium text-foreground">{children}</div>
         </div>
-        <span className="font-medium text-foreground">{value}</span>
     </div>
 );
 
 
 const UserCard = ({ user, role }: { user: User, role: string }) => (
-    <div>
-        <h3 className="font-semibold text-lg mb-3">{role}</h3>
+    <div className="bg-muted/40 p-4 rounded-lg">
         <div className="flex items-center gap-4">
             <Avatar className="h-12 w-12">
                 <AvatarImage src={user.avatarUrl} alt={user.name} />
                 <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
             </Avatar>
-            <div>
-                <p className="font-semibold text-base">{user.name}</p>
-                <p className="text-sm text-muted-foreground">{user.email}</p>
+            <div className="flex-grow">
+                <p className="font-bold text-base">{user.name}</p>
+                <p className="text-sm text-muted-foreground">{role}</p>
             </div>
-            <Button variant="outline" size="icon" className="ml-auto">
+            <Button variant="outline" size="icon">
                 <MessageSquare className="h-5 w-5"/>
                 <span className="sr-only">Написать сообщение</span>
             </Button>
@@ -76,68 +76,87 @@ export default function OrderDetails({ order, client, master }: OrderDetailsProp
   const statusInfo = getStatusInfo(order.status);
 
   return (
-    <Card className="rounded-2xl shadow-none border-none">
-      <CardHeader className="p-0">
-        <div className="relative w-full h-64 md:h-96">
-            <Image
-                src={order.imageUrl}
-                alt={order.title}
-                layout="fill"
-                objectFit="cover"
-                className="rounded-t-2xl"
-                data-ai-hint={order['data-ai-hint']}
-            />
-             <div className="absolute top-4 left-4 flex items-center gap-2">
-                 <Badge variant="secondary" className={statusInfo.color}>
+    <div className="flex flex-col min-h-screen">
+      <div className="relative w-full h-56 md:h-72">
+          <Image
+              src={order.imageUrl}
+              alt={order.title}
+              layout="fill"
+              objectFit="cover"
+              data-ai-hint={order['data-ai-hint']}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
+      </div>
+
+      <main className="flex-grow -mt-12">
+        <Card className="rounded-t-2xl shadow-none border-none bg-transparent">
+          <CardHeader className="p-4 md:p-6 pb-2">
+              <CardTitle className="text-2xl font-bold leading-tight">{order.title}</CardTitle>
+          </CardHeader>
+          <CardContent className="p-4 md:p-6 pt-2 space-y-6">
+            <div className="flex items-center gap-2">
+                 <Badge variant="secondary" className={cn("font-medium", statusInfo.color)}>
                     {statusInfo.icon}
-                    {statusInfo.text}
+                    <span className="ml-1.5">{statusInfo.text}</span>
                  </Badge>
-                 <Badge variant="secondary">{order.urgency}</Badge>
-             </div>
-        </div>
-        <div className="p-4 md:p-6">
-            <CardTitle className="text-2xl md:text-3xl font-bold leading-tight">{order.title}</CardTitle>
-        </div>
-      </CardHeader>
-      <CardContent className="p-4 md:p-6 pt-0 space-y-6">
-        <div>
-            <p className="text-muted-foreground">{order.description}</p>
-        </div>
+                 <Badge variant="outline">{order.urgency}</Badge>
+            </div>
+            
+            <Separator />
+            
+            <div className="space-y-5">
+                <InfoItem icon={<MapPin />} label="Адрес">
+                    <p>{order.location}</p>
+                </InfoItem>
+                <InfoItem icon={<Tag />} label="Категория">
+                    <p>{order.category}</p>
+                </InfoItem>
+                <InfoItem icon={<CircleDollarSign />} label="Бюджет">
+                    <p className="text-lg font-bold text-primary">${order.price}</p>
+                </InfoItem>
+                 <InfoItem icon={<Clock />} label="Опубликовано">
+                    <p>{new Date(order.createdAt).toLocaleDateString()}</p>
+                </InfoItem>
+            </div>
+            
+            <Separator />
 
-        <Separator />
-        
-        <div className="space-y-4">
-            <InfoItem icon={<Tag className="h-5 w-5" />} label="Категория" value={order.category} />
-            <InfoItem icon={<MapPin className="h-5 w-5" />} label="Адрес" value={order.location} />
-            <InfoItem icon={<CircleDollarSign className="h-5 w-5" />} label="Бюджет" value={`$${order.price}`} />
-            <InfoItem icon={<Clock className="h-5 w-5" />} label="Опубликовано" value={new Date(order.createdAt).toLocaleDateString()} />
-        </div>
+            <div>
+                <h3 className="font-bold text-lg mb-3">Описание проблемы</h3>
+                <p className="text-muted-foreground">{order.description}</p>
+            </div>
 
-        <Separator />
+            <Separator />
 
-        <div className="space-y-6">
-            <UserCard user={client} role="Клиент" />
-            {master ? <UserCard user={master} role="Мастер" /> : (
-                <div>
-                     <h3 className="font-semibold text-lg mb-3">Мастер</h3>
-                     <div className="flex items-center text-center gap-4 rounded-lg border-2 border-dashed p-4 h-full bg-muted/50">
-                        <Wrench className="h-8 w-8 text-muted-foreground mx-auto"/>
-                        <p className="text-muted-foreground flex-1 text-left">Мастер еще не назначен. Будьте первым, кто возьмет этот заказ!</p>
-                     </div>
+            <div className="space-y-4">
+                <h3 className="font-bold text-lg">Участники</h3>
+                <UserCard user={client} role="Клиент" />
+                {master ? <UserCard user={master} role="Мастер" /> : (
+                    <div className="flex items-center text-center gap-4 rounded-lg border-2 border-dashed p-4 h-full bg-muted/50">
+                        <Wrench className="h-8 w-8 text-muted-foreground mx-auto flex-shrink-0"/>
+                        <div className="text-left">
+                            <h4 className="font-semibold">Мастер еще не назначен</h4>
+                            <p className="text-muted-foreground text-sm">Будьте первым, кто возьмет этот заказ!</p>
+                        </div>
+                    </div>
+                )}
+            </div>
+          </CardContent>
+        </Card>
+      </main>
+      
+      <footer className="sticky bottom-0 bg-background/95 backdrop-blur-sm border-t mt-auto">
+        <div className="p-4">
+            {order.status === 'open' && <Button size="lg" className="w-full h-12 text-base">Взять в работу за ${order.price}</Button>}
+            {order.status === 'in_progress' && (
+                <div className="w-full grid grid-cols-2 gap-3">
+                    <Button size="lg" variant="secondary" className="h-12 text-base">Фотоотчет</Button>
+                    <Button size="lg" className="h-12 text-base">Завершить заказ</Button>
                 </div>
             )}
+            {order.status === 'completed' && <Button size="lg" className="w-full h-12 text-base">Оставить отзыв</Button>}
         </div>
-      </CardContent>
-      <CardFooter className="p-4 md:p-6 sticky bottom-0 bg-background/95 backdrop-blur-sm border-t mt-4">
-        {order.status === 'open' && <Button size="lg" className="w-full">Взять в работу за ${order.price}</Button>}
-        {order.status === 'in_progress' && (
-            <div className="w-full grid grid-cols-2 gap-3">
-                <Button size="lg" variant="secondary">Фотоотчет</Button>
-                <Button size="lg">Завершить заказ</Button>
-            </div>
-        )}
-        {order.status === 'completed' && <Button size="lg" className="w-full">Оставить отзыв</Button>}
-      </CardFooter>
-    </Card>
+      </footer>
+    </div>
   );
 }
