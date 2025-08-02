@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import type { Order } from "@/lib/types";
@@ -19,10 +20,10 @@ interface OrderCardProps {
 
 export default function OrderCard({ order, masterHasActiveOrder }: OrderCardProps) {
   const urgencyStyles: { [key in Order['urgency']]: string } = {
-    'Срочно': 'bg-red-100 text-red-800 border-red-200 hover:bg-red-200',
-    'Высокая': 'bg-yellow-100 text-yellow-800 border-yellow-200 hover:bg-yellow-200',
-    'Средняя': 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200',
-    'Низкая': 'bg-gray-100 text-gray-800 border-gray-200 hover:bg-gray-200',
+    'Срочно': 'text-red-600 border-red-500/50 bg-red-500/10 hover:bg-red-500/20',
+    'Высокая': 'text-yellow-600 border-yellow-500/50 bg-yellow-500/10 hover:bg-yellow-500/20',
+    'Средняя': 'text-blue-600 border-blue-500/50 bg-blue-500/10 hover:bg-blue-500/20',
+    'Низкая': 'text-gray-600 border-gray-500/50 bg-gray-500/10 hover:bg-gray-500/20',
   }
 
   const renderFooterButton = () => {
@@ -54,7 +55,7 @@ export default function OrderCard({ order, masterHasActiveOrder }: OrderCardProp
             className="object-cover transition-transform duration-300 group-hover:scale-105"
             data-ai-hint={order['data-ai-hint']}
           />
-           <Badge className={cn("absolute top-3 right-3 font-semibold", urgencyStyles[order.urgency])}>{order.urgency}</Badge>
+           <Badge variant="outline" className={cn("absolute top-3 right-3 font-semibold", urgencyStyles[order.urgency])}>{order.urgency}</Badge>
         </div>
       </CardHeader>
       <CardContent className="p-4 flex-grow flex flex-col">

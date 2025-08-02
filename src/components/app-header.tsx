@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import {
   Home,
   Briefcase,
@@ -32,7 +33,12 @@ import Image from "next/image";
 import { mockOrders } from "@/lib/placeholder-data";
 
 export default function AppHeader() {
+  const [showNotifications, setShowNotifications] = useState(true);
   const firstOpenOrder = mockOrders.find(order => order.status === 'open');
+
+  const handleNotificationClick = () => {
+    setShowNotifications(false);
+  };
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
@@ -107,9 +113,11 @@ export default function AppHeader() {
                 <Bell className="h-5 w-5" />
                 <span className="sr-only">Уведомления</span>
               </Button>
-               <div className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-green-500 text-xs font-semibold text-white">
-                2
-              </div>
+               {showNotifications && (
+                <div className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-green-500 text-xs font-semibold text-white">
+                    2
+                </div>
+               )}
             </div>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-80">
@@ -121,7 +129,7 @@ export default function AppHeader() {
                   Здравствуйте, спасибо за регистрацию. Очень рады, что Вы присоединились к нам. Начинайте получать заказы!
               </p>
               {firstOpenOrder && (
-                <Link href={`/orders/${firstOpenOrder.id}`} className="w-full">
+                <Link href={`/orders/${firstOpenOrder.id}`} className="w-full" onClick={handleNotificationClick}>
                   <Button size="sm" className="w-full mt-2">Принять 1-й заказ</Button>
                 </Link>
               )}
