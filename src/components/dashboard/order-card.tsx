@@ -36,13 +36,11 @@ export default function OrderCard({ order }: OrderCardProps) {
             className="object-cover transition-transform duration-300 group-hover:scale-105"
             data-ai-hint={order['data-ai-hint']}
           />
+           <Badge className={cn("absolute top-3 right-3 font-semibold", urgencyStyles[order.urgency])}>{order.urgency}</Badge>
         </div>
       </CardHeader>
       <CardContent className="p-4 flex-grow flex flex-col">
-        <div className="flex justify-between items-center mb-3">
-            <Badge variant="secondary" className="font-normal">{order.category}</Badge>
-            <Badge className={cn("font-semibold", urgencyStyles[order.urgency])}>{order.urgency}</Badge>
-        </div>
+        <Badge variant="secondary" className="font-normal self-start mb-3">{order.category}</Badge>
         <h3 className="text-lg font-bold mb-2 line-clamp-2 flex-grow">{order.title}</h3>
         <div className="flex items-center text-sm text-muted-foreground">
             <MapPin className="h-4 w-4 mr-1.5 flex-shrink-0" />
@@ -52,7 +50,7 @@ export default function OrderCard({ order }: OrderCardProps) {
       <CardFooter className="p-4 flex justify-between items-center bg-muted/30">
         <p className="text-xl font-bold text-primary">${order.price}</p>
         <Link href={`/orders/${order.id}`}>
-          <Button size="sm" variant="ghost">
+          <Button size="sm">
             Подробнее <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
         </Link>
