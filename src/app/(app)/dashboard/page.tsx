@@ -11,7 +11,7 @@ export default function DashboardPage() {
   return (
     <div className="flex flex-col w-full gap-6">
       <div className="flex items-center">
-        <h1 className="text-2xl font-semibold">Доступные заказы</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Доступные заказы</h1>
         <div className="ml-auto flex items-center gap-2">
             <Link href="/orders/new">
                 <Button>
@@ -22,7 +22,7 @@ export default function DashboardPage() {
         </div>
       </div>
       <OrderFilters />
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {openOrders.map((order) => (
           <OrderCard key={order.id} order={order} />
         ))}

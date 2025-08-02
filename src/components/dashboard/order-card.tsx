@@ -6,20 +6,26 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
-import { MapPin } from "lucide-react";
+import { MapPin, ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface OrderCardProps {
   order: Order;
 }
 
 export default function OrderCard({ order }: OrderCardProps) {
+  const urgencyStyles: { [key in Order['urgency']]: string } = {
+    'Срочно': 'bg-red-100 text-red-800 border-red-200',
+    'Высокая': 'bg-yellow-100 text-yellow-800 border-yellow-200',
+    'Средняя': 'bg-blue-100 text-blue-800 border-blue-200',
+    'Низкая': 'bg-gray-100 text-gray-800 border-gray-200',
+  }
+
   return (
-    <Card className="flex flex-col h-full overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
+    <Card className="flex flex-col h-full overflow-hidden rounded-2xl border shadow-sm hover:shadow-lg transition-all duration-300 ease-in-out group">
       <CardHeader className="p-0">
         <div className="relative w-full h-48">
           <Image
@@ -27,26 +33,28 @@ export default function OrderCard({ order }: OrderCardProps) {
             alt={order.title}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
             data-ai-hint={order['data-ai-hint']}
           />
         </div>
       </CardHeader>
-      <CardContent className="p-4 flex-grow">
-        <div className="flex justify-between items-start mb-2">
-            <Badge variant="secondary">{order.category}</Badge>
-            <Badge variant={order.urgency === 'Срочно' ? 'destructive' : 'outline'}>{order.urgency}</Badge>
+      <CardContent className="p-4 flex-grow flex flex-col">
+        <div className="flex justify-between items-center mb-3">
+            <Badge variant="secondary" className="font-normal">{order.category}</Badge>
+            <Badge className={cn("font-semibold", urgencyStyles[order.urgency])}>{order.urgency}</Badge>
         </div>
-        <CardTitle className="text-lg mb-1 line-clamp-2">{order.title}</CardTitle>
-        <CardDescription className="flex items-center text-sm text-muted-foreground">
-            <MapPin className="h-4 w-4 mr-1 flex-shrink-0" />
+        <h3 className="text-lg font-bold mb-2 line-clamp-2 flex-grow">{order.title}</h3>
+        <div className="flex items-center text-sm text-muted-foreground">
+            <MapPin className="h-4 w-4 mr-1.5 flex-shrink-0" />
             <span className="truncate">{order.location}</span>
-        </CardDescription>
+        </div>
       </CardContent>
-      <CardFooter className="p-4 flex justify-between items-center bg-muted/50">
+      <CardFooter className="p-4 flex justify-between items-center bg-muted/30">
         <p className="text-xl font-bold text-primary">${order.price}</p>
         <Link href={`/orders/${order.id}`}>
-          <Button size="sm">Подробнее</Button>
+          <Button size="sm" variant="ghost">
+            Подробнее <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
         </Link>
       </CardFooter>
     </Card>
