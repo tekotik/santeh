@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -56,20 +57,11 @@ export function AuthForm() {
   });
 
   const handleAuthSuccess = () => {
-    toast({
-      title: "Успех!",
-      description: "Вы успешно прошли аутентификацию.",
-    });
     router.push('/dashboard');
   };
 
-  const onLogin = (values: z.infer<typeof loginSchema>) => {
-    setIsLoading(true);
-    console.log("Login submitted", values);
-    setTimeout(() => {
-      setIsLoading(false);
-      handleAuthSuccess();
-    }, 1000);
+  const onLogin = () => {
+    handleAuthSuccess();
   };
   
   const onRegister = (values: z.infer<typeof registerSchema>) => {
@@ -125,8 +117,8 @@ export function AuthForm() {
                         <FormItem><FormLabel>Пароль</FormLabel><FormControl><Input type="password" placeholder="••••••••" {...field} /></FormControl><FormMessage /></FormItem>
                     )}/>
                      <div className="grid grid-cols-2 gap-3">
-                        <Button type="submit" className="w-full" disabled={isLoading}>{isLoading && <LoadingSpinner />}Войти как клиент</Button>
-                        <Button type="submit" className="w-full" disabled={isLoading}>{isLoading && <LoadingSpinner />}Войти как мастер</Button>
+                        <Button type="button" onClick={onLogin} className="w-full" disabled={isLoading}>{isLoading && <LoadingSpinner />}Войти как клиент</Button>
+                        <Button type="button" onClick={onLogin} className="w-full" disabled={isLoading}>{isLoading && <LoadingSpinner />}Войти как мастер</Button>
                     </div>
                 </form>
             </Form>
