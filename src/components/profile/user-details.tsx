@@ -41,7 +41,7 @@ export default function UserDetails({ user }: UserDetailsProps) {
                 <CardContent className="pt-14 text-center relative">
                     <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2">
                         <Avatar className="h-28 w-28 border-4 border-background">
-                            <AvatarImage src={user.avatarUrl} alt={user.name} />
+                            <AvatarImage src={user.avatarUrl} alt={user.name} data-ai-hint="man avatar" />
                             <AvatarFallback>{user.name.slice(0, 2).toUpperCase()}</AvatarFallback>
                         </Avatar>
                     </div>
