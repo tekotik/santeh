@@ -7,8 +7,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
@@ -20,6 +18,8 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
+import { Loader2 } from 'lucide-react';
 
 const loginSchema = z.object({
   email: z.string().email({ message: "Неверный адрес электронной почты." }),
@@ -43,6 +43,7 @@ export function AuthForm() {
   const router = useRouter();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
+  const [isRegister, setIsRegister] = useState(false);
 
   const loginForm = useForm<z.infer<typeof loginSchema>>({
     resolver: zodResolver(loginSchema),
@@ -89,130 +90,63 @@ export function AuthForm() {
     }, 1000);
   }
 
+  const LoadingSpinner = () => <Loader2 className="mr-2 h-4 w-4 animate-spin" />;
+
   return (
-    <Tabs defaultValue="login" className="w-full">
-      <TabsList className="grid w-full grid-cols-2">
-        <TabsTrigger value="login">Вход</TabsTrigger>
-        <TabsTrigger value="register">Регистрация</TabsTrigger>
-      </TabsList>
-      <TabsContent value="login">
-        <Form {...loginForm}>
-          <form onSubmit={loginForm.handleSubmit(onLogin)} className="space-y-4">
-            <FormField
-              control={loginForm.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email</FormLabel>
-                  <FormControl>
-                    <Input placeholder="name@example.com" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={loginForm.control}
-              name="password"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Пароль</FormLabel>
-                  <FormControl>
-                    <Input type="password" placeholder="********" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? 'Вход...' : 'Войти'}
-            </Button>
-          </form>
-        </Form>
-        <Separator className="my-4" />
+    <div className="grid gap-6">
+        { isRegister ? (
+            <Form {...registerForm}>
+                <form onSubmit={registerForm.handleSubmit(onRegister)} className="space-y-4">
+                    <FormField control={registerForm.control} name="name" render={({ field }) => (
+                        <FormItem><FormLabel>Полное имя</FormLabel><FormControl><Input placeholder="Иван Иванов" {...field} /></FormControl><FormMessage /></FormItem>
+                    )}/>
+                    <FormField control={registerForm.control} name="email" render={({ field }) => (
+                        <FormItem><FormLabel>Email</FormLabel><FormControl><Input placeholder="name@example.com" {...field} /></FormControl><FormMessage /></FormItem>
+                    )}/>
+                    <FormField control={registerForm.control} name="password" render={({ field }) => (
+                        <FormItem><FormLabel>Пароль</FormLabel><FormControl><Input type="password" placeholder="••••••••" {...field} /></FormControl><FormMessage /></FormItem>
+                    )}/>
+                    <FormField control={registerForm.control} name="role" render={({ field }) => (
+                        <FormItem className="space-y-3"><FormLabel>Я...</FormLabel><FormControl><RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex space-x-4">
+                            <FormItem className="flex items-center space-x-2 space-y-0"><FormControl><RadioGroupItem value="client" /></FormControl><FormLabel className="font-normal">Клиент</FormLabel></FormItem>
+                            <FormItem className="flex items-center space-x-2 space-y-0"><FormControl><RadioGroupItem value="master" /></FormControl><FormLabel className="font-normal">Мастер</FormLabel></FormItem>
+                        </RadioGroup></FormControl><FormMessage /></FormItem>
+                    )}/>
+                    <Button type="submit" className="w-full" disabled={isLoading}>{isLoading && <LoadingSpinner />}Создать аккаунт</Button>
+                </form>
+            </Form>
+        ) : (
+            <Form {...loginForm}>
+                <form onSubmit={loginForm.handleSubmit(onLogin)} className="space-y-4">
+                    <FormField control={loginForm.control} name="email" render={({ field }) => (
+                        <FormItem><FormLabel>Email</FormLabel><FormControl><Input placeholder="name@example.com" {...field} /></FormControl><FormMessage /></FormItem>
+                    )}/>
+                    <FormField control={loginForm.control} name="password" render={({ field }) => (
+                        <FormItem><FormLabel>Пароль</FormLabel><FormControl><Input type="password" placeholder="••••••••" {...field} /></FormControl><FormMessage /></FormItem>
+                    )}/>
+                    <Button type="submit" className="w-full" disabled={isLoading}>{isLoading && <LoadingSpinner />}Войти</Button>
+                </form>
+            </Form>
+        )}
+        
+        <div className="relative">
+            <div className="absolute inset-0 flex items-center"><Separator /></div>
+            <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background px-2 text-muted-foreground">Или продолжить с</span>
+            </div>
+        </div>
+
         <Button variant="outline" className="w-full" onClick={onGoogleSignIn} disabled={isLoading}>
-            <GoogleIcon/>
+            {isLoading ? <LoadingSpinner /> : <GoogleIcon />}
             Войти через Google
         </Button>
-      </TabsContent>
-      <TabsContent value="register">
-        <Form {...registerForm}>
-          <form onSubmit={registerForm.handleSubmit(onRegister)} className="space-y-4">
-            <FormField
-              control={registerForm.control}
-              name="name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Полное имя</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Иван Иванов" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={registerForm.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email</FormLabel>
-                  <FormControl>
-                    <Input placeholder="name@example.com" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={registerForm.control}
-              name="password"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Пароль</FormLabel>
-                  <FormControl>
-                    <Input type="password" placeholder="********" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={registerForm.control}
-              name="role"
-              render={({ field }) => (
-                <FormItem className="space-y-3">
-                  <FormLabel>Я...</FormLabel>
-                  <FormControl>
-                    <RadioGroup
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                      className="flex space-x-4"
-                    >
-                      <FormItem className="flex items-center space-x-2 space-y-0">
-                        <FormControl>
-                          <RadioGroupItem value="client" />
-                        </FormControl>
-                        <FormLabel className="font-normal">Клиент</FormLabel>
-                      </FormItem>
-                      <FormItem className="flex items-center space-x-2 space-y-0">
-                        <FormControl>
-                          <RadioGroupItem value="master" />
-                        </FormControl>
-                        <FormLabel className="font-normal">Мастер</FormLabel>
-                      </FormItem>
-                    </RadioGroup>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? 'Создание аккаунта...' : 'Создать аккаунт'}
-            </Button>
-          </form>
-        </Form>
-      </TabsContent>
-    </Tabs>
+
+        <p className="px-8 text-center text-sm text-muted-foreground">
+            {isRegister ? "Уже есть аккаунт? " : "Еще нет аккаунта? "}
+            <button onClick={() => setIsRegister(!isRegister)} className="underline underline-offset-4 hover:text-primary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 rounded-sm">
+                 {isRegister ? "Войти" : "Зарегистрироваться"}
+            </button>
+        </p>
+    </div>
   );
 }
