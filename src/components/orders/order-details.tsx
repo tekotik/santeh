@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import {
   Card,
@@ -75,7 +76,7 @@ export default function OrderDetails({ order, client, master }: OrderDetailsProp
   const statusInfo = getStatusInfo(order.status);
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col">
       <div className="relative w-full h-56 md:h-72">
           <Image
               src={order.imageUrl}
@@ -143,19 +144,6 @@ export default function OrderDetails({ order, client, master }: OrderDetailsProp
           </CardContent>
         </Card>
       </main>
-      
-      <footer className="sticky bottom-0 bg-background/95 backdrop-blur-sm border-t mt-auto">
-        <div className="p-4">
-            {order.status === 'open' && <Button size="lg" className="w-full h-12 text-base">Взять в работу за {order.price} ₽</Button>}
-            {order.status === 'in_progress' && (
-                <div className="w-full grid grid-cols-2 gap-3">
-                    <Button size="lg" variant="secondary" className="h-12 text-base">Фотоотчет</Button>
-                    <Button size="lg" className="h-12 text-base">Завершить заказ</Button>
-                </div>
-            )}
-            {order.status === 'completed' && <Button size="lg" className="w-full h-12 text-base">Оставить отзыв</Button>}
-        </div>
-      </footer>
     </div>
   );
 }
