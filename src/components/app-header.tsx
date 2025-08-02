@@ -10,7 +10,6 @@ import {
   Search,
   HardHat,
   Bell,
-  PlusCircle,
   LogOut,
 } from "lucide-react";
 import {
