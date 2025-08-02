@@ -138,9 +138,11 @@ export default function AppHeader() {
                   Здравствуйте, спасибо за регистрацию. Очень рады, что Вы присоединились к нам. Начинайте получать заказы!
               </p>
               {firstOpenOrder && (
-                <Link href={`/orders/${firstOpenOrder.id}`} className="w-full" onClick={handleNotificationClick}>
-                  <Button size="sm" className="w-full mt-2">Принять 1-й заказ</Button>
-                </Link>
+                <DropdownMenuClose asChild>
+                    <Link href={`/orders/${firstOpenOrder.id}`} className="w-full" onClick={handleNotificationClick}>
+                        <Button size="sm" className="w-full mt-2">Принять 1-й заказ</Button>
+                    </Link>
+                </DropdownMenuClose>
               )}
           </DropdownMenuItem>
         </DropdownMenuContent>
