@@ -21,6 +21,7 @@ export type Order = {
   title: string;
   description: string;
   imageUrl: string;
+  'data-ai-hint'?: string;
   category: 'Plumbing' | 'Electrical' | 'Carpentry' | 'Painting' | 'Other';
   price: number;
   urgency: 'Urgent' | 'High' | 'Medium' | 'Low';
