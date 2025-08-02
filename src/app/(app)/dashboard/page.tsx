@@ -10,16 +10,14 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col w-full gap-6">
-      <div className="flex items-center">
+      <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold tracking-tight">Доступные заказы</h1>
-        <div className="ml-auto flex items-center gap-2">
-            <Link href="/orders/new">
-                <Button>
-                    <PlusCircle className="h-4 w-4 mr-2" />
-                    Создать заказ
-                </Button>
-            </Link>
-        </div>
+        <Link href="/orders/new">
+            <Button size="sm">
+                <PlusCircle className="h-4 w-4 mr-2" />
+                Создать
+            </Button>
+        </Link>
       </div>
       <OrderFilters />
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
