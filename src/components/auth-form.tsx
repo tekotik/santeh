@@ -117,8 +117,8 @@ export function AuthForm() {
                         <FormItem><FormLabel>Пароль</FormLabel><FormControl><Input type="password" placeholder="••••••••" {...field} /></FormControl><FormMessage /></FormItem>
                     )}/>
                      <div className="grid grid-cols-2 gap-3">
-                        <Button type="button" onClick={onLogin} className="w-full" disabled={isLoading}>{isLoading && <LoadingSpinner />}Войти как клиент</Button>
-                        <Button type="button" onClick={onLogin} className="w-full" disabled={isLoading}>{isLoading && <LoadingSpinner />}Войти как мастер</Button>
+                        <Button type="button" onClick={onLogin} className="w-full text-white bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center">Войти как клиент</Button>
+                        <Button type="button" onClick={onLogin} className="w-full text-white bg-gradient-to-r from-green-400 to-teal-500 hover:from-green-500 hover:to-teal-600 focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center">Войти как мастер</Button>
                     </div>
                 </form>
             </Form>
