@@ -34,11 +34,20 @@ import { mockOrders } from "@/lib/placeholder-data";
 
 export default function AppHeader() {
   const [showNotifications, setShowNotifications] = useState(true);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const firstOpenOrder = mockOrders.find(order => order.status === 'open');
 
   const handleNotificationClick = () => {
     setShowNotifications(false);
+    setIsMenuOpen(false); // Close menu on click
   };
+
+  const handleMenuOpenChange = (open: boolean) => {
+    setIsMenuOpen(open);
+    if (!open) {
+        setShowNotifications(false);
+    }
+  }
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
@@ -106,7 +115,7 @@ export default function AppHeader() {
         />
       </div>
 
-      <DropdownMenu onOpenChange={(open) => !open && setShowNotifications(false)}>
+      <DropdownMenu open={isMenuOpen} onOpenChange={handleMenuOpenChange}>
         <DropdownMenuTrigger asChild>
            <div className="relative">
               <Button variant="outline" size="icon" className="relative">
