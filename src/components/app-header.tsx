@@ -13,7 +13,6 @@ import {
   HardHat,
   Bell,
   LogOut,
-  X,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -22,7 +21,6 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-  DropdownMenuClose,
 } from "@/components/ui/dropdown-menu";
 import {
   Sheet,
@@ -108,7 +106,7 @@ export default function AppHeader() {
         />
       </div>
 
-      <DropdownMenu>
+      <DropdownMenu onOpenChange={(open) => !open && setShowNotifications(false)}>
         <DropdownMenuTrigger asChild>
            <div className="relative">
               <Button variant="outline" size="icon" className="relative">
@@ -123,13 +121,8 @@ export default function AppHeader() {
             </div>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-80">
-          <DropdownMenuLabel className="flex justify-between items-center">
+          <DropdownMenuLabel>
             Уведомления
-            <DropdownMenuClose asChild>
-              <Button variant="ghost" size="icon" className="h-6 w-6 opacity-50 hover:opacity-100">
-                <X className="h-4 w-4" />
-              </Button>
-            </DropdownMenuClose>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="flex flex-col items-start gap-2 whitespace-normal focus:bg-transparent">
@@ -138,11 +131,9 @@ export default function AppHeader() {
                   Здравствуйте, спасибо за регистрацию. Очень рады, что Вы присоединились к нам. Начинайте получать заказы!
               </p>
               {firstOpenOrder && (
-                <DropdownMenuClose asChild>
-                    <Link href={`/orders/${firstOpenOrder.id}`} className="w-full" onClick={handleNotificationClick}>
-                        <Button size="sm" className="w-full mt-2">Принять 1-й заказ</Button>
-                    </Link>
-                </DropdownMenuClose>
+                  <Link href={`/orders/${firstOpenOrder.id}`} className="w-full" onClick={handleNotificationClick}>
+                      <Button size="sm" className="w-full mt-2">Принять 1-й заказ</Button>
+                  </Link>
               )}
           </DropdownMenuItem>
         </DropdownMenuContent>
