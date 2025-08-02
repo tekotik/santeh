@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { mockOrders, mockUsers } from "@/lib/placeholder-data";
 import OrderDetails from "@/components/orders/order-details";
 import ChatPanel from "@/components/orders/chat-panel";
@@ -16,20 +16,32 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import type { Order, User } from "@/lib/types";
 
 export default function OrderPage({ params }: { params: { id: string } }) {
-  const initialOrder = mockOrders.find((o) => o.id === params.id);
-  const client = initialOrder ? mockUsers[initialOrder.clientId] : undefined;
-  
-  const [order, setOrder] = useState<Order | undefined>(initialOrder);
-  const [master, setMaster] = useState<User | undefined>(
-    initialOrder?.masterId ? mockUsers[initialOrder.masterId] : undefined
+  const [order, setOrder] = useState<Order | undefined>(
+    mockOrders.find((o) => o.id === params.id)
   );
+  const [master, setMaster] = useState<User | undefined>(
+    order?.masterId ? mockUsers[order.masterId] : undefined
+  );
+  const [masterHasActiveOrder, setMasterHasActiveOrder] = useState(false);
+  
+  const client = order ? mockUsers[order.clientId] : undefined;
   
   // Mock current user as a master
   const currentMaster = mockUsers['user-2'];
+
+  useEffect(() => {
+    // This check simulates determining if the current master has an active order.
+    // In a real app, this would be a fetch to the backend.
+    setMasterHasActiveOrder(
+        mockOrders.some(o => o.masterId === currentMaster.id && o.status === 'in_progress')
+    );
+  }, [order, currentMaster.id]);
+
 
   if (!order || !client) {
     return (
@@ -41,14 +53,29 @@ export default function OrderPage({ params }: { params: { id: string } }) {
   }
 
   const handleTakeOrder = () => {
-    setOrder(prev => prev ? { ...prev, status: 'in_progress', masterId: currentMaster.id } : undefined);
+    // In a real app, this would be an API call.
+    // Here, we just update the mock data state.
+    const updatedOrder = { ...order, status: 'in_progress' as const, masterId: currentMaster.id };
+    setOrder(updatedOrder);
     setMaster(currentMaster);
+    
+    // This is a mock update. In a real app, you'd update your data source.
+    const orderIndex = mockOrders.findIndex(o => o.id === order.id);
+    if (orderIndex !== -1) {
+        mockOrders[orderIndex] = updatedOrder;
+    }
   };
+
+  const isTakeOrderDisabled = masterHasActiveOrder && order.status === 'open';
 
   const TakeOrderButton = (
      <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button size="lg" className="w-full h-12 text-base">Взять в работу за {order.price} ₽</Button>
+        <span className="w-full">
+         <Button size="lg" className="w-full h-12 text-base" disabled={isTakeOrderDisabled}>
+            Взять в работу за {order.price} ₽
+        </Button>
+        </span>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -77,15 +104,38 @@ export default function OrderPage({ params }: { params: { id: string } }) {
   )
 
   const renderFooter = () => {
-    switch (order.status) {
-        case 'open':
-            return TakeOrderButton;
-        case 'in_progress':
-            return InProgressButtons;
-        case 'completed':
-            return CompletedButton;
-        default:
-            return null;
+    if (order.masterId === currentMaster.id) {
+        // This master is assigned to this order
+        switch (order.status) {
+            case 'in_progress':
+                return InProgressButtons;
+            case 'completed':
+                return CompletedButton;
+            default:
+                return null;
+        }
+    } else {
+        // This master is viewing an open order
+        if(isTakeOrderDisabled){
+            return (
+                 <TooltipProvider>
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            {/* The span is needed for the tooltip to work on a disabled button */}
+                            <span className="w-full" tabIndex={0}> 
+                                <Button size="lg" className="w-full h-12 text-base" disabled>
+                                    Взять в работу за {order.price} ₽
+                                </Button>
+                            </span>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p>У вас уже есть активный заказ. Завершите его, чтобы взять новый.</p>
+                        </TooltipContent>
+                    </Tooltip>
+                </TooltipProvider>
+            )
+        }
+        return TakeOrderButton;
     }
   }
 

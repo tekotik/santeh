@@ -14,15 +14,33 @@ import { cn } from "@/lib/utils";
 
 interface OrderCardProps {
   order: Order;
+  masterHasActiveOrder?: boolean;
 }
 
-export default function OrderCard({ order }: OrderCardProps) {
+export default function OrderCard({ order, masterHasActiveOrder }: OrderCardProps) {
   const urgencyStyles: { [key in Order['urgency']]: string } = {
     'Срочно': 'bg-red-100 text-red-800 border-red-200 hover:bg-red-200',
     'Высокая': 'bg-yellow-100 text-yellow-800 border-yellow-200 hover:bg-yellow-200',
     'Средняя': 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200',
     'Низкая': 'bg-gray-100 text-gray-800 border-gray-200 hover:bg-gray-200',
   }
+
+  const renderFooterButton = () => {
+    if (order.status === 'open' && masterHasActiveOrder) {
+      return (
+        <Button size="sm" disabled>
+          Заказ в работе
+        </Button>
+      );
+    }
+    return (
+      <Link href={`/orders/${order.id}`}>
+        <Button size="sm">
+          Подробнее <ArrowRight className="ml-2 h-4 w-4" />
+        </Button>
+      </Link>
+    );
+  };
 
   return (
     <Card className="flex flex-col h-full overflow-hidden rounded-2xl border shadow-sm hover:shadow-lg transition-all duration-300 ease-in-out group">
@@ -49,11 +67,7 @@ export default function OrderCard({ order }: OrderCardProps) {
       </CardContent>
       <CardFooter className="p-4 flex justify-between items-center bg-muted/30">
         <p className="text-xl font-bold text-primary">{order.price} ₽</p>
-        <Link href={`/orders/${order.id}`}>
-          <Button size="sm">
-            Подробнее <ArrowRight className="ml-2 h-4 w-4" />
-          </Button>
-        </Link>
+        {renderFooterButton()}
       </CardFooter>
     </Card>
   );

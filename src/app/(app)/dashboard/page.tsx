@@ -7,6 +7,7 @@ import { mockOrders } from "@/lib/placeholder-data";
 
 export default function DashboardPage() {
   const openOrders = mockOrders.filter(order => order.status === 'open');
+  const masterHasActiveOrder = mockOrders.some(order => order.masterId === 'user-2' && order.status === 'in_progress');
 
   return (
     <div className="flex flex-col w-full gap-6">
@@ -22,7 +23,7 @@ export default function DashboardPage() {
       <OrderFilters />
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {openOrders.map((order) => (
-          <OrderCard key={order.id} order={order} />
+          <OrderCard key={order.id} order={order} masterHasActiveOrder={masterHasActiveOrder}/>
         ))}
       </div>
     </div>
