@@ -28,11 +28,11 @@ import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 
 const orderSchema = z.object({
-  title: z.string().min(5, { message: "Title must be at least 5 characters." }),
-  category: z.string({ required_error: "Please select a category." }),
-  description: z.string().min(20, { message: "Description must be at least 20 characters." }),
-  budget: z.coerce.number().min(1, { message: "Budget must be a positive number." }),
-  urgency: z.string({ required_error: "Please select an urgency level." }),
+  title: z.string().min(5, { message: "Заголовок должен содержать не менее 5 символов." }),
+  category: z.string({ required_error: "Пожалуйста, выберите категорию." }),
+  description: z.string().min(20, { message: "Описание должно содержать не менее 20 символов." }),
+  budget: z.coerce.number().min(1, { message: "Бюджет должен быть положительным числом." }),
+  urgency: z.string({ required_error: "Пожалуйста, выберите уровень срочности." }),
   // image: z.any().optional(),
 });
 
@@ -52,8 +52,8 @@ export default function CreateOrderForm() {
     function onSubmit(values: z.infer<typeof orderSchema>) {
         console.log(values);
         toast({
-            title: "Order Created!",
-            description: "Your order has been successfully posted.",
+            title: "Заказ создан!",
+            description: "Ваш заказ был успешно опубликован.",
         });
         router.push("/dashboard");
     }
@@ -61,7 +61,7 @@ export default function CreateOrderForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Order Details</CardTitle>
+        <CardTitle>Детали заказа</CardTitle>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -71,9 +71,9 @@ export default function CreateOrderForm() {
               name="title"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Order Title</FormLabel>
+                  <FormLabel>Название заказа</FormLabel>
                   <FormControl>
-                    <Input placeholder="e.g., Fix leaky kitchen sink" {...field} />
+                    <Input placeholder="например, Починить протекающий кухонный кран" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -86,19 +86,19 @@ export default function CreateOrderForm() {
                   name="category"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Category</FormLabel>
+                      <FormLabel>Категория</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
                                 <SelectTrigger>
-                                <SelectValue placeholder="Select a category" />
+                                <SelectValue placeholder="Выберите категорию" />
                                 </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                                <SelectItem value="plumbing">Plumbing</SelectItem>
-                                <SelectItem value="electrical">Electrical</SelectItem>
-                                <SelectItem value="carpentry">Carpentry</SelectItem>
-                                <SelectItem value="painting">Painting</SelectItem>
-                                <SelectItem value="other">Other</SelectItem>
+                                <SelectItem value="plumbing">Сантехника</SelectItem>
+                                <SelectItem value="electrical">Электрика</SelectItem>
+                                <SelectItem value="carpentry">Плотницкие работы</SelectItem>
+                                <SelectItem value="painting">Малярные работы</SelectItem>
+                                <SelectItem value="other">Другое</SelectItem>
                             </SelectContent>
                         </Select>
                       <FormMessage />
@@ -110,18 +110,18 @@ export default function CreateOrderForm() {
                   name="urgency"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Urgency</FormLabel>
+                      <FormLabel>Срочность</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
                                 <SelectTrigger>
-                                <SelectValue placeholder="Select urgency level" />
+                                <SelectValue placeholder="Выберите уровень срочности" />
                                 </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                                <SelectItem value="low">Low</SelectItem>
-                                <SelectItem value="medium">Medium</SelectItem>
-                                <SelectItem value="high">High</SelectItem>
-                                <SelectItem value="urgent">Urgent</SelectItem>
+                                <SelectItem value="low">Низкая</SelectItem>
+                                <SelectItem value="medium">Средняя</SelectItem>
+                                <SelectItem value="high">Высокая</SelectItem>
+                                <SelectItem value="urgent">Срочно</SelectItem>
                             </SelectContent>
                         </Select>
                       <FormMessage />
@@ -135,9 +135,9 @@ export default function CreateOrderForm() {
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Detailed Description</FormLabel>
+                  <FormLabel>Подробное описание</FormLabel>
                   <FormControl>
-                    <Textarea placeholder="Describe the problem in detail..." {...field} rows={5}/>
+                    <Textarea placeholder="Подробно опишите проблему..." {...field} rows={5}/>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -149,9 +149,9 @@ export default function CreateOrderForm() {
                 name="budget"
                 render={({ field }) => (
                 <FormItem>
-                    <FormLabel>Your Budget ($)</FormLabel>
+                    <FormLabel>Ваш бюджет ($)</FormLabel>
                     <FormControl>
-                        <Input type="number" placeholder="e.g., 150" {...field} />
+                        <Input type="number" placeholder="например, 150" {...field} />
                     </FormControl>
                     <FormMessage />
                 </FormItem>
@@ -159,27 +159,27 @@ export default function CreateOrderForm() {
             />
 
             <FormItem>
-              <FormLabel>Photo of the Problem</FormLabel>
+              <FormLabel>Фотография проблемы</FormLabel>
               <FormControl>
                 <div className="flex items-center justify-center w-full">
                     <label htmlFor="dropzone-file" className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer bg-muted hover:bg-muted/80">
                         <div className="flex flex-col items-center justify-center pt-5 pb-6">
                             <Upload className="w-8 h-8 mb-4 text-muted-foreground" />
-                            <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span> or drag and drop</p>
-                            <p className="text-xs text-muted-foreground">SVG, PNG, JPG or GIF (MAX. 800x400px)</p>
+                            <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Нажмите для загрузки</span> или перетащите</p>
+                            <p className="text-xs text-muted-foreground">SVG, PNG, JPG или GIF (MAX. 800x400px)</p>
                         </div>
                         <Input id="dropzone-file" type="file" className="hidden" />
                     </label>
                 </div> 
               </FormControl>
               <FormDescription>
-                A clear photo helps masters understand the issue better.
+                Четкая фотография помогает мастерам лучше понять проблему.
               </FormDescription>
               <FormMessage />
             </FormItem>
 
             <div className="flex justify-end">
-                <Button type="submit">Post Order</Button>
+                <Button type="submit">Опубликовать заказ</Button>
             </div>
           </form>
         </Form>

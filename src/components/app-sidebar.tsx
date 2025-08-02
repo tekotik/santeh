@@ -19,13 +19,13 @@ import {
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { href: "/dashboard", icon: Home, label: "Dashboard" },
-  { href: "/orders", icon: Briefcase, label: "My Orders" },
-  { href: "/profile", icon: User, label: "Profile" },
+  { href: "/dashboard", icon: Home, label: "Панель управления" },
+  { href: "/orders", icon: Briefcase, label: "Мои заказы" },
+  { href: "/profile", icon: User, label: "Профиль" },
 ];
 
 const bottomItems = [
-    { href: "/settings", icon: Settings, label: "Settings" },
+    { href: "/settings", icon: Settings, label: "Настройки" },
 ];
 
 export default function AppSidebar() {
@@ -79,10 +79,10 @@ export default function AppSidebar() {
                 )}
                 >
                 <LogOut className="h-5 w-5" />
-                <span className="sr-only">Logout</span>
+                <span className="sr-only">Выйти</span>
                 </Link>
             </TooltipTrigger>
-            <TooltipContent side="right">Logout</TooltipContent>
+            <TooltipContent side="right">Выйти</TooltipContent>
             </Tooltip>
         </nav>
       </TooltipProvider>

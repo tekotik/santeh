@@ -11,7 +11,7 @@ export default function ReviewsList({ reviews }: ReviewsListProps) {
     return (
         <Card>
             <CardHeader>
-                <CardTitle>My Reviews</CardTitle>
+                <CardTitle>Мои отзывы</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
                 {reviews.length > 0 ? (
@@ -36,7 +36,7 @@ export default function ReviewsList({ reviews }: ReviewsListProps) {
                         </div>
                     ))
                 ) : (
-                    <p className="text-muted-foreground text-center py-8">No reviews yet.</p>
+                    <p className="text-muted-foreground text-center py-8">Отзывов пока нет.</p>
                 )}
             </CardContent>
         </Card>

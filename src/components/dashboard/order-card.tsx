@@ -35,7 +35,7 @@ export default function OrderCard({ order }: OrderCardProps) {
       <CardContent className="p-4 flex-grow">
         <div className="flex justify-between items-start mb-2">
             <Badge variant="secondary">{order.category}</Badge>
-            <Badge variant={order.urgency === 'Urgent' ? 'destructive' : 'outline'}>{order.urgency}</Badge>
+            <Badge variant={order.urgency === 'Срочно' ? 'destructive' : 'outline'}>{order.urgency}</Badge>
         </div>
         <CardTitle className="text-lg mb-1">{order.title}</CardTitle>
         <CardDescription className="flex items-center text-sm text-muted-foreground">
@@ -46,7 +46,7 @@ export default function OrderCard({ order }: OrderCardProps) {
       <CardFooter className="p-4 flex justify-between items-center">
         <p className="text-xl font-bold text-primary">${order.price}</p>
         <Link href={`/orders/${order.id}`}>
-          <Button>Take Job</Button>
+          <Button>Взять в работу</Button>
         </Link>
       </CardFooter>
     </Card>

@@ -22,15 +22,15 @@ import {
 import { useToast } from '@/hooks/use-toast';
 
 const loginSchema = z.object({
-  email: z.string().email({ message: "Invalid email address." }),
-  password: z.string().min(1, { message: "Password is required." }),
+  email: z.string().email({ message: "Неверный адрес электронной почты." }),
+  password: z.string().min(1, { message: "Пароль обязателен." }),
 });
 
 const registerSchema = z.object({
-  name: z.string().min(2, { message: "Name must be at least 2 characters." }),
-  email: z.string().email({ message: "Invalid email address." }),
-  password: z.string().min(8, { message: "Password must be at least 8 characters." }),
-  role: z.enum(["master", "client"], { required_error: "You must select a role." }),
+  name: z.string().min(2, { message: "Имя должно содержать не менее 2 символов." }),
+  email: z.string().email({ message: "Неверный адрес электронной почты." }),
+  password: z.string().min(8, { message: "Пароль должен содержать не менее 8 символов." }),
+  role: z.enum(["master", "client"], { required_error: "Вы должны выбрать роль." }),
 });
 
 const GoogleIcon = () => (
@@ -56,8 +56,8 @@ export function AuthForm() {
 
   const handleAuthSuccess = () => {
     toast({
-      title: "Success!",
-      description: "You've been successfully authenticated.",
+      title: "Успех!",
+      description: "Вы успешно прошли аутентификацию.",
     });
     router.push('/dashboard');
   };
@@ -92,8 +92,8 @@ export function AuthForm() {
   return (
     <Tabs defaultValue="login" className="w-full">
       <TabsList className="grid w-full grid-cols-2">
-        <TabsTrigger value="login">Login</TabsTrigger>
-        <TabsTrigger value="register">Register</TabsTrigger>
+        <TabsTrigger value="login">Вход</TabsTrigger>
+        <TabsTrigger value="register">Регистрация</TabsTrigger>
       </TabsList>
       <TabsContent value="login">
         <Form {...loginForm}>
@@ -116,7 +116,7 @@ export function AuthForm() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel>Пароль</FormLabel>
                   <FormControl>
                     <Input type="password" placeholder="********" {...field} />
                   </FormControl>
@@ -125,14 +125,14 @@ export function AuthForm() {
               )}
             />
             <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? 'Signing In...' : 'Sign In'}
+              {isLoading ? 'Вход...' : 'Войти'}
             </Button>
           </form>
         </Form>
         <Separator className="my-4" />
         <Button variant="outline" className="w-full" onClick={onGoogleSignIn} disabled={isLoading}>
             <GoogleIcon/>
-            Sign in with Google
+            Войти через Google
         </Button>
       </TabsContent>
       <TabsContent value="register">
@@ -143,9 +143,9 @@ export function AuthForm() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Full Name</FormLabel>
+                  <FormLabel>Полное имя</FormLabel>
                   <FormControl>
-                    <Input placeholder="John Doe" {...field} />
+                    <Input placeholder="Иван Иванов" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -169,7 +169,7 @@ export function AuthForm() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel>Пароль</FormLabel>
                   <FormControl>
                     <Input type="password" placeholder="********" {...field} />
                   </FormControl>
@@ -182,7 +182,7 @@ export function AuthForm() {
               name="role"
               render={({ field }) => (
                 <FormItem className="space-y-3">
-                  <FormLabel>I am a...</FormLabel>
+                  <FormLabel>Я...</FormLabel>
                   <FormControl>
                     <RadioGroup
                       onValueChange={field.onChange}
@@ -193,13 +193,13 @@ export function AuthForm() {
                         <FormControl>
                           <RadioGroupItem value="client" />
                         </FormControl>
-                        <FormLabel className="font-normal">Client</FormLabel>
+                        <FormLabel className="font-normal">Клиент</FormLabel>
                       </FormItem>
                       <FormItem className="flex items-center space-x-2 space-y-0">
                         <FormControl>
                           <RadioGroupItem value="master" />
                         </FormControl>
-                        <FormLabel className="font-normal">Master</FormLabel>
+                        <FormLabel className="font-normal">Мастер</FormLabel>
                       </FormItem>
                     </RadioGroup>
                   </FormControl>
@@ -208,7 +208,7 @@ export function AuthForm() {
               )}
             />
             <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? 'Creating Account...' : 'Create Account'}
+              {isLoading ? 'Создание аккаунта...' : 'Создать аккаунт'}
             </Button>
           </form>
         </Form>

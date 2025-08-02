@@ -34,7 +34,7 @@ export default function AppHeader() {
         <SheetTrigger asChild>
           <Button size="icon" variant="outline" className="sm:hidden">
             <PanelLeft className="h-5 w-5" />
-            <span className="sr-only">Toggle Menu</span>
+            <span className="sr-only">Открыть меню</span>
           </Button>
         </SheetTrigger>
         <SheetContent side="left" className="sm:max-w-xs">
@@ -51,28 +51,28 @@ export default function AppHeader() {
               className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
             >
               <Home className="h-5 w-5" />
-              Dashboard
+              Панель управления
             </Link>
             <Link
               href="/orders"
               className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
             >
               <Briefcase className="h-5 w-5" />
-              My Orders
+              Мои заказы
             </Link>
             <Link
               href="/profile"
               className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
             >
               <User className="h-5 w-5" />
-              Profile
+              Профиль
             </Link>
             <Link
               href="/settings"
               className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
             >
               <Settings className="h-5 w-5" />
-              Settings
+              Настройки
             </Link>
           </nav>
         </SheetContent>
@@ -82,7 +82,7 @@ export default function AppHeader() {
         <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
         <Input
           type="search"
-          placeholder="Search orders..."
+          placeholder="Поиск заказов..."
           className="w-full rounded-lg bg-background pl-8 md:w-[200px] lg:w-[336px]"
         />
       </div>
@@ -97,23 +97,23 @@ export default function AppHeader() {
               src="https://placehold.co/36x36.png"
               width={36}
               height={36}
-              alt="Avatar"
+              alt="Аватар"
               className="overflow-hidden rounded-full"
             />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuLabel>My Account</DropdownMenuLabel>
+          <DropdownMenuLabel>Мой аккаунт</DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuItem>
-            <Link href="/profile">Profile</Link>
+            <Link href="/profile">Профиль</Link>
           </DropdownMenuItem>
           <DropdownMenuItem>
-            <Link href="/settings">Settings</Link>
+            <Link href="/settings">Настройки</Link>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem>
-            <Link href="/">Logout</Link>
+            <Link href="/">Выйти</Link>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

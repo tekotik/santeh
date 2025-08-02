@@ -16,15 +16,18 @@ export type Review = {
   createdAt: string;
 };
 
+export type OrderCategory = 'Сантехника' | 'Электрика' | 'Плотницкие работы' | 'Малярные работы' | 'Другое';
+export type OrderUrgency = 'Срочно' | 'Высокая' | 'Средняя' | 'Низкая';
+
 export type Order = {
   id: string;
   title: string;
   description: string;
   imageUrl: string;
   'data-ai-hint'?: string;
-  category: 'Plumbing' | 'Electrical' | 'Carpentry' | 'Painting' | 'Other';
+  category: OrderCategory;
   price: number;
-  urgency: 'Urgent' | 'High' | 'Medium' | 'Low';
+  urgency: OrderUrgency;
   location: string;
   status: 'open' | 'in_progress' | 'completed';
   clientId: string;

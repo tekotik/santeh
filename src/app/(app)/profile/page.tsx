@@ -10,12 +10,12 @@ export default function ProfilePage() {
 
   return (
     <div className="flex flex-col w-full">
-        <h1 className="text-2xl font-semibold mb-6">My Profile</h1>
+        <h1 className="text-2xl font-semibold mb-6">Мой профиль</h1>
         <Tabs defaultValue="details" className="w-full">
             <TabsList className="grid w-full grid-cols-3 mb-4">
-                <TabsTrigger value="details">Profile Details</TabsTrigger>
-                <TabsTrigger value="reviews">Reviews</TabsTrigger>
-                <TabsTrigger value="statistics">Statistics</TabsTrigger>
+                <TabsTrigger value="details">Детали профиля</TabsTrigger>
+                <TabsTrigger value="reviews">Отзывы</TabsTrigger>
+                <TabsTrigger value="statistics">Статистика</TabsTrigger>
             </TabsList>
             <TabsContent value="details">
                 <UserDetails user={user} />

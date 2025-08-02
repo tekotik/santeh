@@ -16,17 +16,17 @@ import {
 } from "@/components/ui/chart"
 
 const chartData = [
-  { month: "January", income: 1860 },
-  { month: "February", income: 2050 },
-  { month: "March", income: 2370 },
-  { month: "April", income: 1990 },
-  { month: "May", income: 2540 },
-  { month: "June", income: 2800 },
+  { month: "Январь", income: 1860 },
+  { month: "Февраль", income: 2050 },
+  { month: "Март", income: 2370 },
+  { month: "Апрель", income: 1990 },
+  { month: "Май", income: 2540 },
+  { month: "Июнь", income: 2800 },
 ]
 
 const chartConfig = {
   income: {
-    label: "Income",
+    label: "Доход",
     color: "hsl(var(--primary))",
   },
 }
@@ -35,8 +35,8 @@ export default function IncomeChart() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Income Statistics</CardTitle>
-        <CardDescription>Your income over the last 6 months</CardDescription>
+        <CardTitle>Статистика доходов</CardTitle>
+        <CardDescription>Ваш доход за последние 6 месяцев</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="min-h-[300px] w-full">

@@ -13,9 +13,9 @@ export default function AuthenticationPage() {
         <div className="relative z-20 mt-auto">
           <blockquote className="space-y-2">
             <p className="text-lg">
-              &ldquo;The best platform to connect with skilled professionals or to find your next job. Efficient, reliable, and user-friendly.&rdquo;
+              &ldquo;Лучшая платформа для связи с квалифицированными специалистами или для поиска вашей следующей работы. Эффективно, надежно и удобно для пользователя.&rdquo;
             </p>
-            <footer className="text-sm">The WorkMan Team</footer>
+            <footer className="text-sm">Команда WorkMan</footer>
           </blockquote>
         </div>
       </div>
@@ -23,10 +23,10 @@ export default function AuthenticationPage() {
         <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
           <div className="flex flex-col space-y-2 text-center">
             <h1 className="text-2xl font-semibold tracking-tight">
-              Welcome to WorkMan
+              Добро пожаловать в WorkMan
             </h1>
             <p className="text-sm text-muted-foreground">
-              Sign in to your account or create a new one to get started.
+              Войдите в свою учетную запись или создайте новую, чтобы начать.
             </p>
           </div>
           <AuthForm />

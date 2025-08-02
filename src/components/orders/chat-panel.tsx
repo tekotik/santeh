@@ -33,7 +33,7 @@ export default function ChatPanel() {
   return (
     <Card className="h-full flex flex-col">
       <CardHeader>
-        <CardTitle>Chat with Master</CardTitle>
+        <CardTitle>Чат с мастером</CardTitle>
       </CardHeader>
       <CardContent className="flex-grow flex flex-col p-0">
         <ScrollArea className="flex-grow h-[400px] p-4">
@@ -77,7 +77,7 @@ export default function ChatPanel() {
             <Input
               value={newMessage}
               onChange={(e) => setNewMessage(e.target.value)}
-              placeholder="Type your message..."
+              placeholder="Введите ваше сообщение..."
               autoComplete="off"
             />
             <Button type="submit" size="icon">

@@ -10,8 +10,8 @@ export default function OrderPage({ params }: { params: { id: string } }) {
   if (!order || !client) {
     return (
       <div className="text-center">
-        <h1 className="text-2xl font-bold">Order not found</h1>
-        <p>The requested order could not be located.</p>
+        <h1 className="text-2xl font-bold">Заказ не найден</h1>
+        <p>Запрошенный заказ не удалось найти.</p>
       </div>
     );
   }

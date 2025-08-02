@@ -3,15 +3,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 export default function SettingsPage() {
     return (
         <div className="flex flex-col w-full">
-            <h1 className="text-2xl font-semibold mb-6">Settings</h1>
+            <h1 className="text-2xl font-semibold mb-6">Настройки</h1>
             <Card>
                 <CardHeader>
-                    <CardTitle>Application Settings</CardTitle>
-                    <CardDescription>Manage your application preferences here.</CardDescription>
+                    <CardTitle>Настройки приложения</CardTitle>
+                    <CardDescription>Управляйте настройками вашего приложения здесь.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <div className="flex items-center justify-center h-48 border-2 border-dashed rounded-lg">
-                        <p className="text-muted-foreground">Settings content coming soon.</p>
+                        <p className="text-muted-foreground">Содержимое настроек скоро появится.</p>
                     </div>
                 </CardContent>
             </Card>

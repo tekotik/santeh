@@ -32,11 +32,11 @@ interface OrderDetailsProps {
 const getStatusInfo = (status: Order["status"]) => {
   switch (status) {
     case "open":
-      return { text: "Open", color: "bg-blue-500", icon: <Wrench className="h-4 w-4" /> };
+      return { text: "Открыт", color: "bg-blue-500", icon: <Wrench className="h-4 w-4" /> };
     case "in_progress":
-      return { text: "In Progress", color: "bg-yellow-500", icon: <PlayCircle className="h-4 w-4" /> };
+      return { text: "В работе", color: "bg-yellow-500", icon: <PlayCircle className="h-4 w-4" /> };
     case "completed":
-      return { text: "Completed", color: "bg-green-500", icon: <CheckCircle className="h-4 w-4" /> };
+      return { text: "Завершен", color: "bg-green-500", icon: <CheckCircle className="h-4 w-4" /> };
   }
 };
 
@@ -77,12 +77,12 @@ export default function OrderDetails({ order, client, master }: OrderDetailsProp
                         {statusInfo.icon}
                         {statusInfo.text}
                     </div>
-                    <Badge variant="secondary">{order.urgency} Urgency</Badge>
+                    <Badge variant="secondary">{order.urgency} Срочность</Badge>
                 </div>
             </div>
             <div className="text-right">
                 <p className="text-3xl font-bold text-primary">${order.price}</p>
-                <p className="text-sm text-muted-foreground">Budget</p>
+                <p className="text-sm text-muted-foreground">Бюджет</p>
             </div>
         </div>
       </CardHeader>
@@ -99,7 +99,7 @@ export default function OrderDetails({ order, client, master }: OrderDetailsProp
         </div>
 
         <div className="mb-6">
-          <h3 className="font-semibold text-lg mb-2">Description</h3>
+          <h3 className="font-semibold text-lg mb-2">Описание</h3>
           <p className="text-muted-foreground">{order.description}</p>
         </div>
 
@@ -113,22 +113,22 @@ export default function OrderDetails({ order, client, master }: OrderDetailsProp
         <Separator className="my-6" />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <UserCard user={client} role="Client" />
-            {master ? <UserCard user={master} role="Master" /> : (
+            <UserCard user={client} role="Клиент" />
+            {master ? <UserCard user={master} role="Мастер" /> : (
                 <div>
-                     <h3 className="font-semibold text-lg mb-2">Master</h3>
+                     <h3 className="font-semibold text-lg mb-2">Мастер</h3>
                      <div className="flex items-center justify-center text-center gap-4 rounded-lg border p-4 h-full bg-muted/50">
-                        <p className="text-muted-foreground">No master assigned yet.</p>
+                        <p className="text-muted-foreground">Мастер еще не назначен.</p>
                      </div>
                 </div>
             )}
         </div>
       </CardContent>
       <CardFooter className="flex justify-end gap-2">
-        {order.status === 'open' && <Button size="lg">Take Job</Button>}
-        {order.status === 'in_progress' && <Button size="lg" variant="secondary">Upload Photo Report</Button>}
-        {order.status === 'in_progress' && <Button size="lg">Mark as Complete</Button>}
-        {order.status === 'completed' && <Button size="lg">Leave a Review</Button>}
+        {order.status === 'open' && <Button size="lg">Взять в работу</Button>}
+        {order.status === 'in_progress' && <Button size="lg" variant="secondary">Загрузить фотоотчет</Button>}
+        {order.status === 'in_progress' && <Button size="lg">Отметить как выполненный</Button>}
+        {order.status === 'completed' && <Button size="lg">Оставить отзыв</Button>}
       </CardFooter>
     </Card>
   );
