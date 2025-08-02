@@ -9,6 +9,9 @@ import {
   PanelLeft,
   Search,
   HardHat,
+  Bell,
+  PlusCircle,
+  LogOut,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -51,11 +54,11 @@ export default function AppHeader() {
               className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
             >
               <Home className="h-5 w-5" />
-              Панель управления
+              Лента заказов
             </Link>
             <Link
               href="/orders"
-              className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
+              className="flex items-center gap-4 px-2.5 text-foreground"
             >
               <Briefcase className="h-5 w-5" />
               Мои заказы
@@ -74,6 +77,13 @@ export default function AppHeader() {
               <Settings className="h-5 w-5" />
               Настройки
             </Link>
+            <Link
+              href="/"
+              className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
+            >
+              <LogOut className="h-5 w-5" />
+              Выйти
+            </Link>
           </nav>
         </SheetContent>
       </Sheet>
@@ -86,6 +96,10 @@ export default function AppHeader() {
           className="w-full rounded-lg bg-background pl-8 md:w-[200px] lg:w-[336px]"
         />
       </div>
+      <Button variant="outline" size="icon">
+        <Bell className="h-5 w-5" />
+        <span className="sr-only">Уведомления</span>
+      </Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
